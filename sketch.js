@@ -47,7 +47,7 @@ function draw() {
 
   let {node, distance} = getNearestNode(mouseX, mouseY, ROOT)
   if (keyIsDown(SHIFT)) {
-    stroke("#8b8481");
+    stroke("#d3c6c1");
     strokeWeight(2);
     line(node.x, node.y, mouseX, mouseY);
   } 
@@ -55,8 +55,26 @@ function draw() {
   drawEdges();
   drawNodes();
 
+  drawTextOverlay();
+
   drawCursor();
 }
+
+function drawTextOverlay() {
+  strokeWeight(0)
+  fill("#4d4742");
+  textAlign(CENTER, CENTER);
+  textSize(25);
+  text("B R A N C H I N G   O U T", width / 2, 40);
+  textSize(15);
+  text("An exercise in mapping IP addresses and root systems", width / 2, 75);
+  text("Click to add a node; hold  SHIFT  to branch from the current node", width / 2, height - 40);
+  strokeWeight(1.5);
+  stroke("#4d4742");
+  noFill();
+  rect(width / 2 - 47, height - 33, 50, -17, 3);
+}
+
 
 function drawCursor() {
   strokeWeight(4)
@@ -93,7 +111,7 @@ function drawEdge(node) {
     for (let childIP in node.childNodes) {
       let childNode = node.childNodes[childIP];
       drawEdge(childNode);
-      stroke("#d3c6c1");
+      stroke("#8b8481");
       strokeWeight(2);
       line(node.x, node.y, childNode.x, childNode.y);
     }
